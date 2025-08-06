@@ -8,9 +8,15 @@ class PostService {
 
     async create(data) {
         console.log(data);
-        const content = data.content;
-        const tags = content.match(/#[a-zA-Z0-9_]+/g)
-                        .map((tag) => tag.substring(1).toLowerCase());
+        const description = data.description;
+        // const tags = description.match(/#[a-zA-Z0-9_]+/g)
+        //                 .map((tag) => tag.substring(1).toLowerCase());
+
+                        const tags = description 
+                        ? (description.match(/#[a-zA-Z0-9_]+/g) || []).map((tag) => tag.substring(1).toLowerCase())
+                        : [];
+
+
         const post = await this.postRepository.create(data);
         let alreadyPresentTags = await this.hashtagRepository.findByName(tags);
         let titleOfPresenttags = alreadyPresentTags.map(tags => tags.title);
@@ -33,5 +39,6 @@ class PostService {
 }
 
 export default PostService;
+
 
 

@@ -1,10 +1,14 @@
 import mongoose from "mongoose";
 const postSchema = new mongoose.Schema({
-    content: {
+    description: {
         type: String,
         required: true,
         max: [250, 'Post cannot be more than 250 characters']
     },
+    title:{
+        type:String,
+    },
+
     likes: [
         {
             type: mongoose.Schema.Types.ObjectId,
